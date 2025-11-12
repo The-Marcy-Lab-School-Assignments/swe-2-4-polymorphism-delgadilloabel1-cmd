@@ -11,26 +11,28 @@ class MenuItem {
   }
 }
 
-class Entree {
+class Entree extends MenuItem {
   constructor(name, price, protein) {
+    super(name, price)
     this.name = name;
     this.price = price;
     this.protein = protein;
   }
 
-  getEntreeDescription() {
+  getDescription() {
     return `$${this.price} - ${this.name} (${this.protein})`;
   }
 }
 
-class Dessert {
+class Dessert extends MenuItem {
   constructor(name, price, isGlutenFree) {
+    super(name, price)
     this.name = name;
     this.price = price;
     this.isGlutenFree = isGlutenFree;
   }
 
-  getDessertDescription() {
+  getDescription() {
     if (this.isGlutenFree) {
       return `$${this.price} - ${this.name} [GF]`;
     }
@@ -38,19 +40,21 @@ class Dessert {
   }
 }
 
-class Beverage {
-
+class Beverage extends MenuItem {
+  constructor(name, price, size) {
+    super(name, price)
+    this.name = name
+    this.price = price
+    this.size = size
+  }
+  getDescription() {
+    return `$${this.price} - ${this.name} (${this.size})`
+  }
 }
 
 const printDescriptions = (menu) => {
   menu.forEach((item) => {
-    if (item instanceof Entree) {
-      console.log(item.getEntreeDescription());
-    } else if (item instanceof Dessert) {
-      console.log(item.getDessertDescription());
-    } else {
-      console.log(item.getDescription());
-    }
+    console.log(item.getDescription());
   });
 };
 
